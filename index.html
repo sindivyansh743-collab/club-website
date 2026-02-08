@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umang - College Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&amp;display=swap"
+        rel="stylesheet">
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="/_sdk/data_sdk.js"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .app-wrapper {
+            width: 100%;
+            height: 100%;
+            overflow-auto;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #a78bfa;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            border-bottom: 2px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: none;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.4);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 5rem;
+            animation: fadeIn 1s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #a78bfa;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .about-content {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Events Section */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(168, 85, 247, 0.6);
+        }
+
+        .event-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-card h3 {
+            font-size: 1.5rem;
+            color: #a78bfa;
+            margin-bottom: 1rem;
+        }
+
+        .event-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* Members Section */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .member-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .member-card h4 {
+            color: #a78bfa;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .member-role {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .member-info {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* Form Section */
+        .form-container {
+            background: rgba(30, 41, 59, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 15px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(15, 23, 42, 0.7);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(168, 85, 247, 0.8);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #64748b;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.3);
+            border: 2px solid rgba(34, 197, 94, 0.8);
+            color: #4ade80;
+            padding: 1.2rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.05rem;
+            z-index: 1000;
+            position: relative;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: rgba(30, 41, 59, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 15px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .contact-item h4 {
+            color: #a78bfa;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #cbd5e1;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 2px solid rgba(139, 92, 246, 0.3);
+            padding: 2rem;
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <header>
+            <nav>
+                <div class="logo" id="logo">
+                    Umang
+                </div>
+                <ul class="nav-links">
+                    <li><a onclick="scrollToSection('hero')">Home</a></li>
+                    <li><a onclick="scrollToSection('about')">About</a></li>
+                    <li><a onclick="scrollToSection('events')">Events</a></li>
+                    <li><a onclick="scrollToSection('members')">Members</a></li>
+                    <li><a onclick="scrollToSection('register')">Register</a></li>
+                    <li><a onclick="scrollToSection('certificates')">Certificates</a></li>
+                    <li><a onclick="scrollToSection('whatsapp')">WhatsApp</a></li>
+                    <li><a onclick="scrollToSection('contact')">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main><!-- Hero Section -->
+            <section class="hero" id="hero">
+                <h1 id="club-name">Umang</h1>
+                <p id="club-tagline">Where dreams take flight</p><button class="cta-button"
+                    onclick="scrollToSection('register')">Join Us Today</button>
+            </section><!-- About Section -->
+            <section class="section" id="about">
+                <h2 class="section-title">About Us</h2>
+                <div class="about-content">
+                    <p id="about-text">Welcome to Umang, a vibrant college club dedicated to fostering creativity,
+                        collaboration, and personal growth. We bring together passionate individuals who share a vision
+                        of making a meaningful impact through diverse activities, workshops, and community events.
+                        Whether you're interested in learning new skills, networking with like-minded people, or
+                        contributing to social causes, Umang is the perfect place for you to shine.</p>
+                </div>
+            </section><!-- Events Section -->
+            <section class="section" id="events">
+                <h2 class="section-title">Our Events</h2>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-icon">
+                            🎉
+                        </div>
+                        <h3>Cultural Fest</h3>
+                        <p>Celebrate diversity through music, dance, food, and performances. A vibrant showcase of our
+                            club's rich culture and traditions.</p>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-icon">
+                            🎤
+                        </div>
+                        <h3>Open Mic</h3>
+                        <p>An inclusive platform for students to share their talents - poetry, storytelling, music,
+                            comedy, and more. Express yourself freely!</p>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-icon">
+                            💻
+                        </div>
+                        <h3>Tech Talk</h3>
+                        <p>Insights into the latest technology trends, industry practices, and career opportunities.
+                            Learn from experts and innovators.</p>
+                    </div>
+                </div>
+            </section><!-- Members Section -->
+            <section class="section" id="members">
+                <h2 class="section-title">Our Leadership Team</h2>
+                <div class="members-grid">
+                    <div class="member-card">
+                        <div class="member-avatar"
+                            style="background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);">
+                            👨‍💼
+                        </div>
+                        <h4>Durgesh Mishra</h4>
+                        <div class="member-role">
+                            President
+                        </div>
+                        <div class="member-info" style="text-align: center; color: #a78bfa;">
+                            Leading Umang's vision
+                        </div>
+                    </div>
+                    <div class="member-card">
+                        <div class="member-avatar"
+                            style="background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);">
+                            👨‍💼
+                        </div>
+                        <h4>Divyansh Singh</h4>
+                        <div class="member-role">
+                            Vice President
+                        </div>
+                        <div class="member-info" style="text-align: center; color: #a78bfa;">
+                            Supporting leadership
+                        </div>
+                    </div>
+                    <div class="member-card">
+                        <div class="member-avatar"
+                            style="background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);">
+                            📱
+                        </div>
+                        <h4>Akashdeep</h4>
+                        <div class="member-role">
+                            Social Media Head
+                        </div>
+                        <div class="member-info" style="text-align: center; color: #a78bfa;">
+                            Digital presence &amp; engagement
+                        </div>
+                    </div>
+                    <div class="member-card">
+                        <div class="member-avatar"
+                            style="background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);">
+                            👩‍💼
+                        </div>
+                        <h4>Rishika Mishra</h4>
+                        <div class="member-role">
+                            P.R. Head
+                        </div>
+                        <div class="member-info" style="text-align: center; color: #a78bfa;">
+                            Building relationships
+                        </div>
+                    </div>
+                    <div class="member-card">
+                        <div class="member-avatar"
+                            style="background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);">
+                            🎯
+                        </div>
+                        <h4>Shivam Mishra</h4>
+                        <div class="member-role">
+                            <img src="images/shivammishra.jpg" alt="Shivam Mishra" class="member-avatar"
+                                style="width: 80px; height: 80px; border-radius: 80%; margin-bottom: 1rem;">
+                            Head Coordinator
+                        </div>
+                        <div class="member-info" style="text-align: center; color: #a78bfa;">
+                            Operations &amp; coordination
+                        </div>
+                    </div>
+                    <div class="member-card">
+                        <div class="member-avatar"
+                            style="background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);">
+                            🎉
+                        </div>
+                        <h4>Shubham Singh</h4>
+                        <div class="member-role">
+                            Event Manager
+                        </div>
+                        <div class="member-info" style="text-align: center; color: #a78bfa;">
+                            Creating memorable events
+                        </div>
+                    </div>
+                    <div class="member-card">
+                        <div class="member-avatar"
+                            style="background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);">
+                            📝
+                        </div>
+                        <h4>Kimiti Tripathi</h4>
+                        <div class="member-role">
+                            Secretary
+                        </div>
+                        <div class="member-info" style="text-align: center; color: #a78bfa;">
+                            Managing records &amp; updates
+                        </div>
+                    </div>
+                    <div class="member-card">
+                        <div class="member-avatar"
+                            style="background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);">
+                            📋
+                        </div>
+                        <h4>Shivendra Pratap Singh</h4>
+                        <div class="member-role">
+                            Joint Secretary
+                        </div>
+                        <div class="member-info" style="text-align: center; color: #a78bfa;">
+                            Supporting secretary duties
+                        </div>
+                    </div>
+                </div>
+                <h2 class="section-title" style="margin-top: 4rem;">Registered Members</h2>
+                <div class="members-grid" id="members-list"><!-- Members will be loaded here from data -->
+                </div>
+            </section><!-- Registration Section -->
+            <section class="section" id="register">
+                <h2 class="section-title">Join Umang</h2>
+                <div class="form-container">
+                    <div class="success-message" id="success-message">
+                        ✓ Registration successful! Welcome to Umang! ��
+                    </div>
+                    <form id="registration-form">
+                        <div class="form-group"><label for="name">Full Name *</label> <input type="text" id="name"
+                                name="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group"><label for="email">Email *</label> <input type="email" id="email"
+                                name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group"><label for="phone">Phone Number *</label> <input type="tel" id="phone"
+                                name="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group"><label for="year">Year of Study *</label> <select id="year" name="year"
+                                required>
+                                <option value="">Select your year</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="department">Department *</label> <input type="text"
+                                id="department" name="department" placeholder="Enter your department" required>
+                        </div>
+                        <div class="form-group"><label for="role">Interested Role *</label> <select id="role"
+                                name="role" required>
+                                <option value="">Select a role</option>
+                                <option value="Member">Member</option>
+                                <option value="Organizer">Organizer</option>
+                                <option value="Volunteer">Volunteer</option>
+                                <option value="Lead">Lead</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="interests">Interests &amp; Skills</label> <textarea
+                                id="interests" name="interests"
+                                placeholder="Tell us about your interests and skills..."></textarea>
+                        </div><button type="submit" class="submit-btn" id="submit-btn">Register Now</button>
+                    </form>
+                </div>
+            </section><!-- Certificate & ID Card Section -->
+            <section class="section" id="certificates">
+                <h2 class="section-title">Get Your Certificate &amp; ID Card</h2>
+                <div class="form-container">
+                    <div id="cert-form" style="display: none;">
+                        <div class="success-message" id="cert-success-message">
+                            ✓ Certificate generated successfully! 🎓
+                        </div>
+                        <form id="certificate-form">
+                            <div class="form-group"><label for="cert-name">Full Name *</label> <input type="text"
+                                    id="cert-name" name="cert-name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group"><label for="cert-email">Email *</label> <input type="email"
+                                    id="cert-email" name="cert-email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group"><label for="cert-year">Year of Study *</label> <select
+                                    id="cert-year" name="cert-year" required>
+                                    <option value="">Select your year</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year">3rd Year</option>
+                                    <option value="4th Year">4th Year</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label for="cert-event">Event Attended *</label> <select
+                                    id="cert-event" name="cert-event" required>
+                                    <option value="">Select an event</option>
+                                    <option value="Cultural Fest">Cultural Fest</option>
+                                    <option value="Open Mic">Open Mic</option>
+                                    <option value="Tech Talk">Tech Talk</option>
+                                </select>
+                            </div><button type="submit" class="submit-btn" id="cert-btn">Generate Certificate &amp; ID
+                                Card</button>
+                        </form>
+                    </div>
+                    <div id="cert-viewer" style="display: none;"><!-- Certificate Preview -->
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="color: #a78bfa; margin-bottom: 1rem; text-align: center;">�� Your Certificate
+                            </h3>
+                            <div id="certificate-canvas"
+                                style="background: linear-gradient(135deg, #fff9f0 0%, #ffe6d5 100%); border: 4px solid #8b5cf6; border-radius: 10px; padding: 3rem; text-align: center; min-height: 400px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                <div style="color: #6b4226; font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;">
+                                    CERTIFICATE
+                                </div>
+                                <div
+                                    style="color: #8b5cf6; font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 600;">
+                                    OF PARTICIPATION
+                                </div>
+                                <div style="color: #333; font-size: 1rem; margin-bottom: 2rem;">
+                                    This is to certify that
+                                </div>
+                                <div id="cert-member-name"
+                                    style="color: #8b5cf6; font-size: 2rem; font-weight: 800; margin-bottom: 1.5rem; border-bottom: 2px solid #8b5cf6; padding: 1rem;">
+                                </div>
+                                <div style="color: #333; font-size: 1rem; margin-bottom: 0.5rem;">
+                                    has successfully participated in
+                                </div>
+                                <div id="cert-event-name"
+                                    style="color: #8b5cf6; font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">
+                                </div>
+                                <div style="color: #666; font-size: 0.95rem; font-style: italic;">
+                                    organized by Umang Club
+                                </div>
+                                <div
+                                    style="margin-top: 3rem; display: flex; justify-content: space-around; width: 100%; color: #333;">
+                                    <div style="text-align: center;">
+                                        <div
+                                            style="width: 100px; height: 50px; border-bottom: 2px solid #333; margin-bottom: 0.5rem;">
+                                        </div>
+                                        <div style="font-size: 0.9rem;">
+                                            President
+                                        </div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div
+                                            style="width: 100px; height: 50px; border-bottom: 2px solid #333; margin-bottom: 0.5rem;">
+                                        </div>
+                                        <div style="font-size: 0.9rem;">
+                                            Coordinator
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- ID Card Preview -->
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="color: #a78bfa; margin-bottom: 1rem; text-align: center;">🆔 Your ID Card</h3>
+                            <div style="max-width: 400px; margin: 0 auto;">
+                                <div id="id-card"
+                                    style="background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%); border-radius: 15px; padding: 2rem; text-align: center; color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                                    <div
+                                        style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem;">
+                                        <div
+                                            style="width: 100px; height: 100px; background: linear-gradient(135deg, #fff9f0 0%, #ffe6d5 100%); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; color: #8b5cf6;">
+                                            U
+                                        </div>
+                                    </div>
+                                    <div id="id-member-name"
+                                        style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;"></div>
+                                    <div style="font-size: 0.9rem; margin-bottom: 1rem; opacity: 0.9;">
+                                        Umang Club Member
+                                    </div>
+                                    <div
+                                        style="border-top: 2px solid rgba(255,255,255,0.3); padding-top: 1rem; margin-top: 1rem;">
+                                        <div style="font-size: 0.8rem; margin-bottom: 0.5rem;">
+                                            📧 <span id="id-member-email"></span>
+                                        </div>
+                                        <div style="font-size: 0.8rem; margin-bottom: 0.5rem;">
+                                            📚 <span id="id-member-year"></span>
+                                        </div>
+                                        <div style="font-size: 0.8rem;">
+                                            🎯 <span id="id-member-event"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;"><button
+                                class="submit-btn" onclick="downloadCertificate()"
+                                style="width: auto; padding: 0.8rem 1.5rem;">📥 Download Certificate</button> <button
+                                class="submit-btn" onclick="downloadIDCard()"
+                                style="width: auto; padding: 0.8rem 1.5rem;">📥 Download ID Card</button> <button
+                                class="submit-btn" onclick="goBackToCertForm()"
+                                style="width: auto; padding: 0.8rem 1.5rem; background: linear-gradient(135deg, #64748b 0%, #475569 100%);">←
+                                Back</button>
+                        </div>
+                    </div>
+                    <div id="login-tab" style="text-align: center;">
+                        <p style="color: #cbd5e1; margin-bottom: 2rem; font-size: 1.1rem;">Enter your details to view or
+                            generate your certificate and ID card</p><button onclick="showCertificateForm()"
+                            class="cta-button">Generate Now</button>
+                    </div>
+                </div>
+            </section><!-- WhatsApp Group Section -->
+            <section class="section" id="whatsapp">
+                <h2 class="section-title">Join Our WhatsApp Community</h2>
+                <div class="contact-section">
+                    <p style="font-size: 1.1rem; margin-bottom: 2rem;">Stay connected with all club updates, event
+                        announcements, and community discussions!</p>
+                    <div
+                        style="background: rgba(31, 194, 33, 0.1); border: 2px solid rgba(31, 194, 33, 0.4); border-radius: 15px; padding: 3rem; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1.5rem;">
+                            💬
+                        </div>
+                        <h3 style="color: #31c221; font-size: 1.8rem; margin-bottom: 1rem;">Umang Club WhatsApp Group
+                        </h3>
+                        <p style="color: #cbd5e1; margin-bottom: 2rem; font-size: 1.05rem;">Get instant notifications
+                            about:</p>
+                        <ul
+                            style="color: #cbd5e1; margin-bottom: 2rem; list-style: none; text-align: left; display: inline-block;">
+                            <li style="margin-bottom: 0.5rem;">✅ Upcoming events and workshops</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Important announcements</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Member interactions and discussions</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Exclusive opportunities</li>
+                        </ul><a href="https://chat.whatsapp.com/KmHbERL7MbeBIrkoD2c2El" target="_blank"
+                            rel="noopener noreferrer" class="cta-button"
+                            style="display: inline-block; background: linear-gradient(135deg, #31c221 0%, #25a617 100%); margin-top: 1.5rem;">
+                            📱 Join WhatsApp Group </a>
+                        <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 1.5rem;">Tap the button above to join
+                            our WhatsApp community</p>
+                    </div>
+                </div>
+            </section><!-- Contact Section -->
+            <section class="section" id="contact">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="contact-section">
+                    <p style="font-size: 1.1rem; margin-bottom: 2rem;">Have questions? We'd love to hear from you!</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <h4>📧 Email</h4>
+                            <p id="contact-email">contact@umang.com</p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>📞 Phone</h4>
+                            <p id="contact-phone">+91 XXXXXXXXXX</p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>📍 Location</h4>
+                            <p id="contact-location">Your College Campus</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>© 2024 Umang College Club. All rights reserved. Built with passion. ✨</p>
+        </footer>
+    </div>
+    <script>
+        const defaultConfig = {
+            club_name: "Umang",
+            club_tagline: "Where dreams take flight",
+            about_description: "Welcome to Umang, a vibrant college club dedicated to fostering creativity, collaboration, and personal growth. We bring together passionate individuals who share a vision of making a meaningful impact through diverse activities, workshops, and community events. Whether you're interested in learning new skills, networking with like-minded people, or contributing to social causes, Umang is the perfect place for you to shine.",
+            contact_email: "sindivyansh0410@gmail.com",
+            contact_phone: "+91 7388293779",
+            college_location: "Shambhunath Institute of Engineering and Technology"
+        };
+
+        let config = { ...defaultConfig };
+        let members = [];
+
+        // Data SDK Handler
+        const dataHandler = {
+            onDataChanged(data) {
+                members = data;
+                renderMembers();
+            }
+        };
+
+        // Initialize SDKs
+        async function initSDKs() {
+            if (window.dataSdk) {
+                await window.dataSdk.init(dataHandler);
+            }
+
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (newConfig) => {
+                        config = newConfig;
+                        updateUI();
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["club_name", config.club_name || defaultConfig.club_name],
+                        ["club_tagline", config.club_tagline || defaultConfig.club_tagline],
+                        ["about_description", config.about_description || defaultConfig.about_description],
+                        ["contact_email", config.contact_email || defaultConfig.contact_email],
+                        ["contact_phone", config.contact_phone || defaultConfig.contact_phone]
+                    ])
+                });
+            }
+        }
+
+        function updateUI() {
+            document.getElementById("logo").textContent = config.club_name || defaultConfig.club_name;
+            document.getElementById("club-name").textContent = config.club_name || defaultConfig.club_name;
+            document.getElementById("club-tagline").textContent = config.club_tagline || defaultConfig.club_tagline;
+            document.getElementById("about-text").textContent = config.about_description || defaultConfig.about_description;
+            document.getElementById("contact-email").textContent = config.contact_email || defaultConfig.contact_email;
+            document.getElementById("contact-phone").textContent = config.contact_phone || defaultConfig.contact_phone;
+            document.getElementById("contact-location").textContent = config.college_location || defaultConfig.college_location;
+        }
+
+        function renderMembers() {
+            const membersList = document.getElementById("members-list");
+            membersList.innerHTML = "";
+
+            if (members.length === 0) {
+                membersList.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #cbd5e1; padding: 2rem;">No members yet. Be the first to join!</p>';
+                return;
+            }
+
+            members.forEach((member) => {
+                const initials = member.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+                const memberCard = document.createElement("div");
+                memberCard.className = "member-card";
+                memberCard.innerHTML = `
+                    <div class="member-avatar">${initials}</div>
+                    <h4>${member.name}</h4>
+                    <div class="member-role">${member.role}</div>
+                    <div class="member-info">
+                        <p><strong>Email:</strong> ${member.email}</p>
+                        <p><strong>Year:</strong> ${member.year}</p>
+                        <p><strong>Dept:</strong> ${member.department}</p>
+                    </div>
+                `;
+                membersList.appendChild(memberCard);
+            });
+        }
+
+        // Form submission
+        document.getElementById("registration-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById("submit-btn");
+            const successMessage = document.getElementById("success-message");
+
+            const formData = {
+                id: Date.now().toString(),
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                year: document.getElementById("year").value,
+                department: document.getElementById("department").value,
+                role: document.getElementById("role").value,
+                interests: document.getElementById("interests").value,
+                registration_date: new Date().toISOString()
+            };
+
+            if (window.dataSdk) {
+                // Show success immediately
+                successMessage.classList.add("show");
+                document.getElementById("registration-form").reset();
+                successMessage.scrollIntoView({ behavior: "smooth", block: "center" });
+
+                // Hide after 3 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove("show");
+                }, 3000);
+
+                // Save in background without blocking UI
+                const result = await window.dataSdk.create(formData);
+                if (!result.isOk) {
+                    console.error("Registration save failed");
+                }
+            }
+        });
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        function showCertificateForm() {
+            document.getElementById('login-tab').style.display = 'none';
+            document.getElementById('cert-form').style.display = 'block';
+        }
+
+        function goBackToCertForm() {
+            document.getElementById('cert-viewer').style.display = 'none';
+            document.getElementById('login-tab').style.display = 'block';
+            document.getElementById('certificate-form').reset();
+        }
+
+        document.getElementById("certificate-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("cert-name").value;
+            const email = document.getElementById("cert-email").value;
+            const year = document.getElementById("cert-year").value;
+            const event = document.getElementById("cert-event").value;
+
+            // Populate certificate
+            document.getElementById('cert-member-name').textContent = name;
+            document.getElementById('cert-event-name').textContent = event;
+
+            // Populate ID card
+            document.getElementById('id-member-name').textContent = name;
+            document.getElementById('id-member-email').textContent = email;
+            document.getElementById('id-member-year').textContent = year;
+            document.getElementById('id-member-event').textContent = event;
+
+            // Show viewer
+            document.getElementById('cert-form').style.display = 'none';
+            document.getElementById('cert-viewer').style.display = 'block';
+
+            // Show success message
+            const successMsg = document.getElementById('cert-success-message');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        });
+
+        function downloadCertificate() {
+            const canvas = document.getElementById('certificate-canvas');
+            const link = document.createElement('a');
+            link.href = 'data:text/html,' + encodeURIComponent(canvas.outerHTML);
+            link.download = 'Certificate_' + document.getElementById('cert-member-name').textContent.replace(/\s+/g, '_') + '.html';
+            link.click();
+
+            // Alternative: Use html2canvas if available
+            alert('✓ Certificate downloaded! Check your downloads folder.');
+        }
+
+        function downloadIDCard() {
+            const cardHtml = document.getElementById('id-card').outerHTML;
+            const link = document.createElement('a');
+            link.href = 'data:text/html,' + encodeURIComponent(cardHtml);
+            link.download = 'ID_Card_' + document.getElementById('id-member-name').textContent.replace(/\s+/g, '_') + '.html';
+            link.click();
+
+            // Alternative: Use html2canvas if available
+            alert('✓ ID Card downloaded! Check your downloads folder.');
+        }
+
+        // Initialize on load
+        initSDKs();
+        updateUI();
+        renderMembers();
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9cabded3c2e5b5d1',t:'MTc3MDU2MTUwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
